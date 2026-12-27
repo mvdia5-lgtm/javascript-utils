@@ -11,5 +11,9 @@ test('keeps values within an inclusive range', () => {
 
 test('rejects invalid numbers and reversed bounds', () => {
   assert.throws(() => clamp(NaN, 0, 1), TypeError)
+  assert.throws(() => clamp(Infinity, 0, 1), TypeError)
+  assert.throws(() => clamp(0, -Infinity, 1), TypeError)
+  assert.throws(() => clamp(0, 0, Infinity), TypeError)
+  assert.throws(() => clamp('0', 0, 1), TypeError)
   assert.throws(() => clamp(5, 10, 0), RangeError)
 })
